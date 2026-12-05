@@ -489,8 +489,13 @@ export default function ChatWidget({
       try {
         data = JSON.parse(rawBody) as DiagnosisApiResponse;
       } catch {
+        if (response.status === 404) {
+          throw new Error(
+            'Chưa tìm thấy API trợ lý AI (/api/chat-diagnosis). Nếu đang mở từ Vercel, hãy đẩy code mới nhất lên Git để Vercel cập nhật thư mục api.'
+          );
+        }
         throw new Error(
-          'Máy chủ đang khởi động lại hoặc kết nối tạm gián đoạn. Quý khách vui lòng bấm "Thử gửi lại" sau vài giây.'
+          `Máy chủ đang khởi động lại hoặc kết nối tạm gián đoạn (HTTP ${response.status}). Quý khách vui lòng bấm "Thử gửi lại" sau vài giây.`
         );
       }
 
